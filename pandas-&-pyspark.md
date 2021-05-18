@@ -5,6 +5,8 @@ Dataframeのについてのメモ
 (個人でも仕事でも参照できるように公開設定とする）  
 (よって書く内容に注意すること)  
 
+
+
 # 前提
 ```
 import pandas as pd
@@ -12,13 +14,14 @@ import numpy as np
 
 from time inport time
 from datetime import date, datetime, timedelta
-
-
 ```
+
+
 
 # コード
 
-## 例
+## 例 [](========================================================================)
+
 ### pandas⇔sparkの変換
 pandasをsparkに  
 `sdf = spark.createDataFrame(pdf)`   
@@ -26,7 +29,8 @@ pandasをsparkに
 sparkをpandasに  
 `pdf = sdf.toPandas()`  
 
-## DataFrame作成
+## DataFrame作成 [](========================================================================)
+
 ### サンプルを作成
 ```
 pdf = pd.DataFrame({
@@ -37,17 +41,48 @@ pdf = pd.DataFrame({
       })
 ```
 
-## カラム操作
-### Rename
-pandas    
-``  
-spark    
-``  
-## ファイル操作
-### input
+## ファイル操作 [](========================================================================)
+
+### CSVをinput
+spark  
+`sdf = spark.read.csv(input_dir + 'data.csv', header=True, encoding='shift_jis')`  
+pandas  
+`pdf = pd.read_csv(input_dir + 'data.csv', encoding='shift_jis')`  
+### excelをinput
+pandas  
+openpyxlとxlrdのライブラリが必要 `pip install openpyxl` `pip install xlrd`  
+`pdf = pd.read_csv(input_dir + 'data.xlsx', sheet_name=0, encoding='shift_jis')`
+
 ### output
 
-## カラム追加
+## カラム操作 [](========================================================================)
+
+### カラム名変更
+pandas    
+`pdf = pdf.rename(columns={'old_1':'new_1', 'old_2':'new_2'})`    
+spark  
+`sdf.withColumnRenamed('old', 'new')`  
+pandas一括変更  
+`pdf.columns = ['new_name_1', 'new_name_2', 'new_name_3']`
+spark一括変更  
+`sdf.toDF('new_name_1', 'new_name_2', 'new_name_3')` 
+
+### カラム選択、整理
+spark  
+`sdf.select('colC', 'colA')`   
+pandas  
+`pdf = pdf[['colC', 'colA']]`
+
+
+
+### Null埋め
+pandas  
+`pdf = pdf.fillna({'colA':'XXX', 'colB':0})`  
+spark    
+`sdf.fillna(0, subset=['colA', 'colB'])` 
+
+## カラム追加 [](========================================================================)
+
 ### 同じ値を入れる
 pandas  
 `pdf['col_name'] = 0`
@@ -66,25 +101,7 @@ sdf.withColumn('col_name',
 )
 ```
 
-
-
-## 変換
-### カラム名変更
-pandas    
-`pdf = pdf.rename(columns={'old_1':'new_1', 'old_2':'new_2'})`    
-spark  
-`sdf.withColumnRenamed('old', 'new')`  
-pandas一括変更  
-`pdf.columns = ['new_name_1', 'new_name_2', 'new_name_3']`
-spark一括変更  
-`sdf.toDF('new_name_1', 'new_name_2', 'new_name_3')` 
-### Null埋め
-pandas  
-`pdf = pdf.fillna({'colA':'XXX', 'colB':0})`  
-spark    
-`sdf.fillna(0, subset=['colA', 'colB'])` 
-
-## 日時系あれこれ
+## 日時系あれこれ [](========================================================================)
 ### 文字列→timestamp
 `datetime.striptime('2021010117', '%Y%m%d%H')`
 ### timestamp→文字列
@@ -98,9 +115,9 @@ spark
 ### timestampカラム→dayカラム
 `sdf.withColumn('date', F.to_date('dttm_col'))`
 
-## 条件式
+## 条件式 [](========================================================================)
 
-## 並び替え(ソート)
+## 並び替え(ソート) [](========================================================================)
 
 
 
