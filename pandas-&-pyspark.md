@@ -5,6 +5,7 @@ Dataframeのについてのメモ
 (よって書く内容に注意すること)  
 
 # コード
+
 ## 例
 ### pandas⇔sparkの変換
 pandasをsparkに  
@@ -12,4 +13,17 @@ pandasをsparkに
 
 sparkをpandasに  
 `pdf = sdf.toPandas()`  
+
+## カラム操作
+
+## 時間操作
+
+## 条件式
+
+## 並び替え
+
+
+
+
+
 
