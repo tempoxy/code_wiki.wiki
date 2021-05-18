@@ -1,4 +1,5 @@
 # このページ
+前提：python環境
 Dataframeのについてのメモ  
 よくある操作・成形について、pandasとpyspark_dataframeでの例を書き留める  
 (個人でも仕事でも参照できるように公開設定とする）  
@@ -7,6 +8,12 @@ Dataframeのについてのメモ
 # 前提
 ```
 import pandas as pd
+import numpy as np
+
+from time inport time
+from datetime import date, datetime, timedelta
+
+
 ```
 
 # コード
@@ -36,8 +43,60 @@ pandas
 ``  
 spark    
 ``  
+## ファイル操作
+### input
+### output
 
-## 時間操作
+## カラム追加
+### 同じ値を入れる
+pandas  
+`pdf['col_name'] = 0`
+spark  
+`sdf.withColumn('col_name', F.lit(0))`
+### 条件式で場合分け
+pandas  
+`pdf.loc[df['XXX'] % 2 == 0, 'col_name'] = 'even'`  
+spark  
+```
+# 先のwhenが優先
+sdf.withColumn('col_name', 
+  F.when(F.col('xxx') > 9, 2)
+   .when(F.col('xxx') > 0, 1)
+   .otherwise(0)
+)
+```
+
+
+
+## 変換
+### カラム名変更
+pandas    
+`pdf = pdf.rename(columns={'old_1':'new_1', 'old_2':'new_2'})`    
+spark  
+`sdf.withColumnRenamed('old', 'new')`  
+pandas一括変更  
+`pdf.columns = ['new_name_1', 'new_name_2', 'new_name_3']`
+spark一括変更  
+`sdf.toDF('new_name_1', 'new_name_2', 'new_name_3')` 
+### Null埋め
+pandas  
+`pdf = pdf.fillna({'colA':'XXX', 'colB':0})`  
+spark    
+`sdf.fillna(0, subset=['colA', 'colB'])` 
+
+## 日時系あれこれ
+### 文字列→timestamp
+`datetime.striptime('2021010117', '%Y%m%d%H')`
+### timestamp→文字列
+`datetime.strftime(datetime, '%Y%m')`
+### 文字列カラム→timestampカラム
+spark  
+`sdf.withColumn('dttm', F.to_timestamp('str_ymd_col', 'yyyyMMdd'))`   
+### timestampカラム→文字列カラム
+spark  
+`sdf.withColumn('ym', F.date_format('dttm_col', 'yyyy/MM'))`
+### timestampカラム→dayカラム
+`sdf.withColumn('date', F.to_date('dttm_col'))`
 
 ## 条件式
 
