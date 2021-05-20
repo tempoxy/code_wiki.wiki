@@ -130,9 +130,9 @@ spark
 ## 条件式 [](========================================================================)
 
 ## 並び替え(ソート) [](========================================================================)
-spark
-`sfd.sort('colA', F.col('colB').desc())`
-pandas
+spark  
+`sfd.sort('colA', F.col('colB').desc())`  
+pandas  
 `pdf = pdf.sort_values(by=['colA', 'colB'], ascending=[True, False])`
 
 
