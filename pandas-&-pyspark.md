@@ -103,14 +103,15 @@ sdf.withColumn('col_name',
 ```
 
 ## 自作関数を使用
-'''
+spark
+```
 @F.UDF(StringType())
 def sample_function(x, y):
   return x + y
-'''
-'''
+```
+```
 sdf.withColumn('new_col', sample_function(F.col('colA'), F.col('colB')))
-'''
+```
 
 ## 日時系あれこれ [](========================================================================)
 ### 文字列→timestamp
