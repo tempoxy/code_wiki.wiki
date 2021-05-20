@@ -88,6 +88,7 @@ pandas
 `pdf['col_name'] = 0`
 spark  
 `sdf.withColumn('col_name', F.lit(0))`
+
 ### 条件式で場合分け
 pandas  
 `pdf.loc[df['XXX'] % 2 == 0, 'col_name'] = 'even'`  
@@ -100,6 +101,16 @@ sdf.withColumn('col_name',
    .otherwise(0)
 )
 ```
+
+## 自作関数を使用
+'''
+@F.UDF(StringType())
+def sample_function(x, y):
+  return x + y
+'''
+'''
+sdf.withColumn('new_col', sample_function(F.col('colA'), F.col('colB')))
+'''
 
 ## 日時系あれこれ [](========================================================================)
 ### 文字列→timestamp
@@ -118,8 +129,10 @@ spark
 ## 条件式 [](========================================================================)
 
 ## 並び替え(ソート) [](========================================================================)
-
-
+spark
+`sfd.sort('colA', F.col('colB').desc())`
+pandas
+`pdf = pdf.sort_values(by=['colA', 'colB'], ascending=[True, False])`
 
 
 
