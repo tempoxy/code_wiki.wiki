@@ -32,6 +32,7 @@ sparkをpandasに
 ## DataFrame作成 [](========================================================================)
 
 ### サンプルを作成
+pandas
 ```
 pdf = pd.DataFrame({
         'A':[11,12,13],
@@ -102,7 +103,7 @@ sdf.withColumn('col_name',
 )
 ```
 
-## 自作関数を使用
+## 自作関数を使用 [](========================================================================)
 spark
 ```
 @F.UDF(StringType())
@@ -112,6 +113,22 @@ def sample_function(x, y):
 ```
 sdf.withColumn('new_col', sample_function(F.col('colA'), F.col('colB')))
 ```
+## 結合 [](========================================================================)
+### マートを横に結合
+spark  
+`sdf_A.join(sdf_B, on='colA', how='inner')`  
+howには`inner` `outer` `left`など  
+pandas  
+`pdf_A.merge(pdf_B, on='colA', how='inner')`または  
+`pdf = pd.merge([pdf_A, pdf_B], on='colA', how='inner')`
+
+
+### マートを縦に連結
+spark  
+`sdf_A.unionByName(sdf_B)`  
+pandas  
+`pdf = pd.concat([pdf_A, pdf_B])`  
+`pdf = pd.concat([pdf_A, pdf_B], axis=1)`とすると横にそのまま連結する  
 
 ## 日時系あれこれ [](========================================================================)
 ### 文字列→timestamp
