@@ -117,7 +117,7 @@ def sample_function(x, y):
 sdf.withColumn('new_col', sample_function(F.col('colA'), F.col('colB')))
 ```
 ## 結合 [](========================================================================)
-こちらも参照：[https://github.com/tempoxy/code_wiki/wiki/%E3%83%87%E3%83%BC%E3%82%BF%E3%83%95%E3%83%AC%E3%83%BC%E3%83%A0%E7%B5%90%E5%90%88%E3%81%AEtips](データフレーム結合のtips)
+こちらも参照：[データフレーム結合のtips](https://github.com/tempoxy/code_wiki/wiki/%E3%83%87%E3%83%BC%E3%82%BF%E3%83%95%E3%83%AC%E3%83%BC%E3%83%A0%E7%B5%90%E5%90%88%E3%81%AEtips)
 ### マートを横に結合
 spark  
 `sdf_A.join(sdf_B, on='colA', how='inner')`  
