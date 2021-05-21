@@ -49,12 +49,17 @@ spark
 `sdf = spark.read.csv(input_dir + 'data.csv', header=True, encoding='shift_jis')`  
 pandas  
 `pdf = pd.read_csv(input_dir + 'data.csv', encoding='shift_jis')`  
+
 ### excelをinput
 pandas  
 openpyxlとxlrdのライブラリが必要 `pip install openpyxl` `pip install xlrd`  
 `pdf = pd.read_csv(input_dir + 'data.xlsx', sheet_name=0, encoding='shift_jis')`
 
-### output
+### CSVをoutput
+spark  
+`sdf.write.mode('overwrite').csv(file_dir + file_name, header=True, encoding='shift-jis')`  
+pandas  
+`pdf.to_csv(file_dir + file_name, index=False, encoding='shift-jis')`  
 
 ## カラム操作 [](========================================================================)
 
@@ -73,8 +78,6 @@ spark
 `sdf.select('colC', 'colA')`   
 pandas  
 `pdf = pdf[['colC', 'colA']]`
-
-
 
 ### Null埋め
 pandas  
@@ -114,6 +117,7 @@ def sample_function(x, y):
 sdf.withColumn('new_col', sample_function(F.col('colA'), F.col('colB')))
 ```
 ## 結合 [](========================================================================)
+
 ### マートを横に結合
 spark  
 `sdf_A.join(sdf_B, on='colA', how='inner')`  
