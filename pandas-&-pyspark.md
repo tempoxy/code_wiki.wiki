@@ -89,9 +89,22 @@ spark
 
 ### 同じ値を入れる
 pandas  
-`pdf['col_name'] = 0`
+`pdf['col_name'] = 0`  
 spark  
 `sdf.withColumn('col_name', F.lit(0))`
+
+### 集計値を入れる
+spark  
+`sdf.withColumn('col_name', F.max(F.col('A'))`  
+よくある集計値  
+最大値 `F.max('colA')`  
+最小値 `F.min('colA')`  
+平均値 `F.max('colA')`  
+パーセンタイル値 `F.max('colA')`  
+個数（Nullを除く） `F.max('colA')`  
+ユニーク数 `F.max('colA')`  
+型変更 `F.max('colA')`    
+
 
 ### 条件式で場合分け
 pandas  
