@@ -1,7 +1,7 @@
 # このページ
 前提：python環境
 Dataframeのについてのメモ  
-よくある操作・成形について、pandasとpyspark_dataframeでの例を書き留める  
+よくあるdataframe操作・成形について、pandasとpysparkでの例を書き留める  
 (個人でも仕事でも参照できるように公開設定とする）  
 (よって書く内容に注意すること)  
 
