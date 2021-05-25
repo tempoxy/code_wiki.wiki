@@ -98,18 +98,23 @@ pandas
 spark  
 `sdf.withColumn('col_name', F.lit(0))`
 
+### 計算値を入れる
+spark  
+`sdf.withColumn('col_odd', F.col('A') %% 2)`  
+他カラムと計算 `sdf.withColumn('rate', F.col('A') / F.col('B'))`  
+型変更 `sdf.withColumn('str', F.col('A').cast('string'))`  
+
 ### 集計値を入れる
 spark  
-`sdf.withColumn('col_name', F.max(F.col('A'))`  
-よくある集計値  
-最大値 `F.max('colA')`  
-最小値 `F.min('colA')`  
-平均値 `F.max('colA')`  
-パーセンタイル値 `F.max('colA')`  
-個数（Nullを除く） `F.max('colA')`  
-ユニーク数 `F.max('colA')`  
-型変更 `F.max('colA')`    
-
+`sdf.withColumn('col_min', F.min('A').over(Window.partitionBy(F.col('B'))))`  
+sparkよくある集計例  
+Window.partitionBy()とするとその列全体の集計値を取得できる  
+最大値 `sdf.withColumn('col_max', F.max('A').over(Window.partitionBy()))`  
+個数(Nullを除く) `sdf.withColumn('col_cnt', F.count('A').over(Window.partitionBy()))`  
+ユニーク数 `sdf.withColumn('col_unq', F.approx_count_distinct('A').over(Window.partitionBy()))`  
+パーセンタイル値  
+ひとつ前を所得 `sdf.withColumn('bef', F.lag('B').over(Window.orderBy('C')))`  
+ひとつ後を所得 `sdf.withColumn('bef', F.lead('B').over(Window.orderBy('C')))`
 
 ### 条件式で場合分け
 pandas  
