@@ -105,16 +105,11 @@ spark
 型変更 `sdf.withColumn('str', F.col('A').cast('string'))`  
 
 ### 集計値を入れる
+こちらも参照：[window関数のtips](https://github.com/tempoxy/code_wiki/wiki/window%E9%96%A2%E6%95%B0%E3%81%AEtips)
 spark  
-`sdf.withColumn('col_min', F.min('A').over(Window.partitionBy(F.col('B'))))`  
-sparkよくある集計例  
-Window.partitionBy()とするとその列全体の集計値を取得できる  
-最大値 `sdf.withColumn('col_max', F.max('A').over(Window.partitionBy()))`  
-個数(Nullを除く) `sdf.withColumn('col_cnt', F.count('A').over(Window.partitionBy()))`  
-ユニーク数 `sdf.withColumn('col_unq', F.approx_count_distinct('A').over(Window.partitionBy()))`  
-パーセンタイル値  
-ひとつ前を所得 `sdf.withColumn('bef', F.lag('B').over(Window.orderBy('C')))`  
-ひとつ後を所得 `sdf.withColumn('bef', F.lead('B').over(Window.orderBy('C')))`
+`sdf.withColumn('col_min', F.min('A').over(Window.partitionBy(F.col('B')).orderBy(F.col('B'))))`  
+Window.partitionBy({指定なし})とするとその列全体の集計値を取得できる  
+
 
 ### 条件式で場合分け
 pandas  
