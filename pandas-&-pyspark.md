@@ -174,6 +174,11 @@ spark
 pandas  
 `pdf = pdf.sort_values(by=['colA', 'colB'], ascending=[True, False])`
 
+## 重複チェック／削除 [](========================================================================)
+spark  
 
-
+pandas
+重複している部分のチェック  
+`pdf[pdf.duplicated(subset=['colA', 'colB'], keep=False)]`  
+デフォルトの引数は`keep=first`で、重複の最初の行が重複とはみなされないので注意
 
