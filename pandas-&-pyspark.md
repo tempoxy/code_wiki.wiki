@@ -109,6 +109,12 @@ spark
 他カラムと計算 `sdf.withColumn('rate', F.col('A') / F.col('B'))`  
 型変更 `sdf.withColumn('str', F.col('A').cast('string'))`  
 
+### Nullを入れる
+spark  
+`sdf.withColumn('col_name', F.lit(None))`  
+pandas  
+`pdf['col_name'] = np.nan` 
+
 ### 集計値を入れる
 こちらも参照：[window関数のtips](https://github.com/tempoxy/code_wiki/wiki/window%E9%96%A2%E6%95%B0%E3%81%AEtips)
 spark  
