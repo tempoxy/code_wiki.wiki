@@ -36,9 +36,9 @@ spark
 ```
 sample_sdf = (
   spark.createDataFrame([
-    [‘aaa’, ‘20200401’],
-    [‘bbb’, ‘20200503]
-  ],[‘id’, ‘ymd’])
+    ['aaa', '20200401'],
+    ['bbb', '20200503']
+  ],['id', 'ymd'])
 )
 ```
 
