@@ -178,7 +178,21 @@ spark
 `sdf.withColumn('date', F.to_date('dttm_col'))`
 
 ## 条件式 [](========================================================================)
+### カラムの数値に条件式
+sprark
+等しい：`F.col(‘A’) == ‘aaa’`  
+等しくない：`F.col(‘A’) != ‘aaa’`  
+Nullである：`F.col(‘A’).isNull()`  
+Nullでない：`F.col(‘A’).isNotNull()`  
+List内にある：`F.col(‘A’).isin(List1)` 
+### 絞り込み
+spark  
+`sdf.filter({条件式})`  
+`sdf.where({条件式}) `でも可  
+この条件式はSQL構文で書かれた条件式の文字列でも構わない。  
+`sdf.where(‘id == “abc”’)`  
 
+  
 ## 並び替え(ソート) [](========================================================================)
 spark  
 `sfd.sort('colA', F.col('colB').desc())`  
