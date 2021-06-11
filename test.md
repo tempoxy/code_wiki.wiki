@@ -1,4 +1,9 @@
-[[_TOC_]]
+`[[_TOC_]]`
+
+
+***
+
+<br>
 
 # wiki_test
 ## first
@@ -9,3 +14,4 @@ bbb
 
 ## third
 ccc
+***
