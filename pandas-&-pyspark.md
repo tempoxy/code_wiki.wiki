@@ -165,7 +165,7 @@ pandas
 
 ## 日時系あれこれ [](========================================================================)
 ### 文字列→timestamp
-`datetime.striptime('2021010117', '%Y%m%d%H')`
+`datetime.strptime('2021010117', '%Y%m%d%H')`
 ### timestamp→文字列
 `datetime.strftime(datetime, '%Y%m')`
 ### 文字列カラム→timestampカラム
