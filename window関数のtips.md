@@ -7,4 +7,4 @@ Window.partitionBy()とするとその列全体の集計値を取得できる
 パーセンタイル値  
 ひとつ前を所得 `sdf.withColumn('bef', F.lag('B').over(Window.orderBy('C')))`  
 ひとつ後を所得 `sdf.withColumn('bef', F.lead('B').over(Window.orderBy('C')))`  
-順番に番号を付与: `sdf.withColumn(‘num’, F.row_number().over(Window.partitionBy(‘A’).orderBy(‘B’) )`
+順番に番号を付与: `sdf.withColumn('num', F.row_number().over(Window.partitionBy('A').orderBy('B') )`
