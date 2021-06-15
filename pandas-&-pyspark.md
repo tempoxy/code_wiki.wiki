@@ -116,7 +116,7 @@ pandas
 `pdf['col_name'] = np.nan` 
 
 ### 集計値を入れる
-こちらも参照：[window関数のtips](https://github.com/tempoxy/code_wiki/wiki/window%E9%96%A2%E6%95%B0%E3%81%AEtips)
+こちらも参照：[window関数のtips](https://github.com/tempoxy/code_wiki/wiki/window%E9%96%A2%E6%95%B0%E3%81%AEtips)  
 spark  
 `sdf.withColumn('col_min', F.min('A').over(Window.partitionBy(F.col('B')).orderBy(F.col('B'))))`  
 Window.partitionBy({指定なし})とするとその列全体の集計値を取得できる  
